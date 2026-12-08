@@ -12,4 +12,10 @@ spec-studio │ main ~1 +30  ↑2 ↓1 │ Worktrees: 7 │ Son-5.5-Med
 
 Git is read at start, after tools that can write (Bash, Edit, Write…) and on each prompt; context and usage are pushed by Claude Code after each turn.
 
-Install locally: add this folder as a `directory` marketplace in `~/.claude/settings.json` and enable `cockpit@cockpit`. Remove any `statusLine` command so it stops running in the background.
+## Install
+
+```
+/plugin install cockpit --marketplace dpadillaor/cockpit
+```
+
+Then remove any `statusLine` command from your settings, so the old one stops running in the background.
