@@ -1,0 +1,13 @@
+{
+  "name": "cockpit",
+  "owner": {
+    "name": "dpadillaor"
+  },
+  "plugins": [
+    {
+      "name": "cockpit",
+      "source": "./"
+    }
+  ],
+  "description": "Status line mod for Claude Code"
+}

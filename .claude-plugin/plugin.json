@@ -1,0 +1,1 @@
+{ "name": "cockpit", "version": "0.1.0", "description": "Two-line status line: folder, git, model and permission mode; context, 5h and 7d bars. Hides the hint line under the prompt.", "types": "./types/index.d.ts" }
