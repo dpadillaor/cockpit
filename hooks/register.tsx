@@ -35,7 +35,10 @@ async function refreshGit($: EngineInterface) {
     await $.clock.sleep(GIT_DEBOUNCE_MS)
     // La carpeta se vuelve a leer cada vez: `/cd` o un worktree la cambian sin reiniciar la sesión.
     const dir = (await $.session.cwd().catch(() => undefined)) ?? (await read($, line)).dir
-    const git = (args: string[]) => $.process.run(['git', '--no-optional-locks', ...args], { cwd: dir, timeoutMs: 5000 }).catch(() => undefined)
+    // core.fsmonitor=false: un .git/config de un repo ajeno podría hacer que `git status` ejecute un
+    // programa suyo (fsmonitor). Los hooks del repo ya van apagados en $.process.run.
+    const git = (args: string[]) =>
+      $.process.run(['git', '-c', 'core.fsmonitor=false', '--no-optional-locks', ...args], { cwd: dir, timeoutMs: 5000 }).catch(() => undefined)
     // Las dos consultas a la vez: estado de la rama y worktrees.
     const [r, w] = await Promise.all([git(['status', '--porcelain=v2', '--branch']), git(['worktree', 'list', '--porcelain'])])
     await set($, {
